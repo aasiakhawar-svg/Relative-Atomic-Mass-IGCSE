@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relative Atomic Mass from Isotopes · IGCSE Chemistry 0620</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#1b2438;--mut:#5b667d;--a:#2f7be5;--b:#f08a24;--ok:#1f9d63;--bad:#d64545;--acc:#6a3fd1;--line:#dbe3f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#1a2236;--ink:#e8edf8;--mut:#9aa6c0;--a:#5b9cff;--b:#ffa24d;--ok:#3ccf8e;--bad:#ff7070;--acc:#a98bff;--line:#2c3856;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#1a2236;--ink:#e8edf8;--mut:#9aa6c0;--a:#5b9cff;--b:#ffa24d;--ok:#3ccf8e;--bad:#ff7070;--acc:#a98bff;--line:#2c3856;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{background:linear-gradient(135deg,#2f4fd1,#6a3fd1);color:#fff;text-align:center;padding:18px 14px 14px}
+header .n{font-weight:700;font-size:1.15rem;letter-spacing:.3px}
+header .c{display:inline-block;margin:6px 0;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:99px;font-weight:700;font-size:.9rem}
+header h1{margin:4px 0 0;font-size:1.25rem;font-weight:600}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:6px 12px 30px}
+section{display:none;animation:in .4s}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+h2{margin:0 0 6px;font-size:1.1rem}
+.mut{color:var(--mut);font-size:.9rem}
+.btn{background:var(--acc);color:#fff;border:0;padding:9px 16px;border-radius:10px;font-size:.95rem;cursor:pointer;margin:4px 4px 4px 0}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.A{color:var(--a);font-weight:700}.B{color:var(--b);font-weight:700}
+.stage{position:relative;height:150px;background:var(--bg);border-radius:12px;overflow:hidden;border:1px dashed var(--line)}
+.at{position:absolute;top:45px;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;transition:left 1s ease,opacity .8s,transform .8s;animation:bob 2s ease-in-out infinite}
+.at.l{background:var(--a)}.at.h{background:var(--b)}
+@keyframes bob{50%{margin-top:-10px}}
+.mystery{position:absolute;left:50%;top:38px;width:68px;height:68px;margin-left:-34px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 0 var(--acc)}
+.mystery.show{transform:scale(1);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px transparent}}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:330px;margin:8px auto}
+.dot{aspect-ratio:1;border-radius:50%;animation:bob 2.4s ease-in-out infinite;transition:background .3s}
+.dot.a{background:var(--a)}.dot.b{background:var(--b)}
+.line{position:relative;height:46px;margin:14px 10px 4px}
+.line i{position:absolute;top:20px;left:0;right:0;height:4px;background:var(--line);border-radius:4px}
+.line .e{position:absolute;top:8px;font-size:.8rem;font-weight:700;transform:translateX(-50%)}
+.line .m{position:absolute;top:0;width:0;height:0;border:9px solid transparent;border-top:14px solid var(--acc);transform:translateX(-9px);transition:left .5s}
+.big{font-size:2rem;font-weight:800;color:var(--acc);text-align:center}
+select,input[type=range],input[type=number]{width:100%;font-size:1rem}
+input[type=number]{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.step{padding:8px 10px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 8px 8px 0;margin:6px 0;font-size:.95rem}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;cursor:pointer}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--bad);color:#fff}
+.fb{font-size:.9rem;margin-top:6px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:10px 0 20px}
+</style></head><body>
+<header><div class="n">Aasia Khawar</div><div class="c">IGCSE CHEMISTRY 0620</div><h1>⚛️ Relative Atomic Mass: The Average Atom</h1></header>
+<nav id="nav"></nav>
+<main>
+<section id="s0"><div class="card"><h2>1 · The mystery of 35.5</h2>
+<p>Chlorine has two isotopes: <span class="A">chlorine-35</span> and <span class="B">chlorine-37</span>, in a ratio of about <b>3 : 1</b>. Imagine a tiny sample of 4 atoms. Press the button and watch what “relative atomic mass” really is.</p>
+<div class="stage" id="stage"></div>
+<button class="btn" id="avgBtn">⚖️ Find the average</button><button class="btn alt" id="rstBtn">↺ Reset</button>
+<div class="fb" id="storyTxt"></div></div>
+<div class="card"><h2>Key ideas</h2>
+<div class="step"><b>Isotopes</b> = atoms of the same element (same protons) with different numbers of neutrons, so different mass numbers.</div>
+<div class="step"><b>A<sub>r</sub></b> = the <i>average</i> mass of an atom, taking account of how much of each isotope there is (its abundance).</div>
+<div class="step">Isotopes have the <b>same electronic configuration</b>, so they have the <b>same chemical properties</b>.</div>
+<div class="step">A<sub>r</sub> is usually not a whole number, because it is an average. No real chlorine atom has a mass of 35.5!</div></div></section>
+
+<section id="s1"><div class="card"><h2>2 · Isotope mixing lab</h2>
+<p class="mut">Choose an element, then slide the abundance. Each dot is 1 atom out of 100. Watch the ▼ marker lean towards the more common isotope.</p>
+<select id="el"></select>
+<div class="grid" id="grid"></div>
+<label class="mut" id="slLab"></label><input type="range" id="sl" min="0" max="100" step="0.5" value="75">
+<div class="line"><i></i><span class="e" id="eA"></span><span class="e" id="eB"></span><span class="m" id="mk"></span></div>
+<div class="big" id="ar"></div>
+<div id="steps"></div></div></section>
+
+<section id="s2"><div class="card"><h2>3 · Worked example: magnesium (3 isotopes)</h2>
+<table style="width:100%;border-collapse:collapse;text-align:center"><tr style="background:var(--bg)"><th>Isotope</th><th>Abundance %</th></tr>
+<tr><td>²⁴Mg</td><td>78.6</td></tr><tr><td>²⁵Mg</td><td>10.1</td></tr><tr><td>²⁶Mg</td><td>11.3</td></tr></table>
+<p class="mut">Tap to reveal each step.</p>
+<div id="mgSteps"></div><button class="btn" id="mgBtn">Next step ▶</button><button class="btn alt" id="mgRst">↺</button>
+<div class="fb">🤔 <b>Predict first:</b> will A<sub>r</sub> be closer to 24, 25 or 26? Why?</div></div></section>
+
+<section id="s3"><div class="card"><h2>4 · Challenges (type your answers)</h2>
+<p><b>Copper</b> is 70.0% ⁶³Cu and 30.0% ⁶⁵Cu. Calculate A<sub>r</sub>.</p><input type="number" step="any" id="c1" placeholder="A_r of copper"><div class="fb" id="f1"></div>
+<p><b>Iridium</b> has two isotopes, ¹⁹¹Ir and ¹⁹³Ir. A natural sample is 37.3% iridium-191. Calculate A<sub>r</sub> (1 d.p.). <span class="mut">Hint: what is the % of Ir-193?</span></p><input type="number" step="any" id="c2" placeholder="A_r of iridium"><div class="fb" id="f2"></div>
+<p><b>Reverse detective:</b> chlorine’s A<sub>r</sub> is 35.5. What % of the atoms are chlorine-37? <span class="mut">Use the lab to test your guess.</span></p><input type="number" step="any" id="c3" placeholder="% of Cl-37"><div class="fb" id="f3"></div>
+<button class="btn" id="chk">Check answers</button></div></section>
+
+<section id="s4"><div class="card"><h2>5 · Think-it-through quiz</h2><div class="mut" id="score">Score: 0 / 0</div><div id="quiz"></div></div></section>
+</main>
+<footer>© Aasia Khawar · IGCSE Chemistry 0620 · Topic 2.2 Isotopes</footer>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=["Story","Mix lab","Mg example","Challenges","Quiz"];
+tabs.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>show(i);$("nav").appendChild(b)});
+function show(i){tabs.forEach((_,k)=>{$("s"+k).classList.toggle("on",k==i);$("nav").children[k].classList.toggle("on",k==i)})}
+show(0);
+/* story */
+const st=$("stage");let atoms=[];
+function build(){st.innerHTML="";atoms=[];[35,35,35,37].forEach((m,i)=>{const d=document.createElement("div");d.className="at "+(m==35?"l":"h");d.textContent=m;d.style.left=(16+i*24)+"%";d.style.animationDelay=(i*.3)+"s";st.appendChild(d);atoms.push(d)});
+const my=document.createElement("div");my.className="mystery";my.id="my";my.textContent="35.5";st.appendChild(my);$("storyTxt").textContent="3 light atoms (mass 35) and 1 heavy atom (mass 37)."}
+build();
+$("avgBtn").onclick=()=>{atoms.forEach(a=>{a.style.left="calc(50% - 27px)";a.style.opacity="0";a.style.transform="scale(.3)"});setTimeout(()=>$("my").classList.add("show"),700);
+$("storyTxt").innerHTML="(35 × 3 + 37 × 1) ÷ 4 = <b>142 ÷ 4 = 35.5</b>. The “average atom” does not exist in real life. It is a useful average! ✨"};
+$("rstBtn").onclick=build;
+/* lab */
+const E=[["Lithium",6,7,7.5,"Li"],["Boron",10,11,20,"B"],["Chlorine",35,37,75,"Cl"],["Copper",63,65,70,"Cu"],["Bromine",79,81,50,"Br"]];
+E.forEach((e,i)=>{const o=document.createElement("option");o.value=i;o.textContent=e[0]+" ("+e[1]+" & "+e[2]+")";$("el").appendChild(o)});
+const g=$("grid");for(let i=0;i<100;i++){const d=document.createElement("div");d.className="dot a";d.style.animationDelay=(Math.random()*2)+"s";g.appendChild(d)}
+function lab(){const e=E[$("el").value],mA=e[1],mB=e[2],p=+$("sl").value,q=100-p;
+[...g.children].forEach((d,i)=>d.className="dot "+(i<Math.round(p)?"a":"b"));
+$("slLab").innerHTML='<span class="A">'+e[4]+'-'+mA+': '+p+'%</span> · <span class="B">'+e[4]+'-'+mB+': '+q+'%</span>';
+const tot=mA*p+mB*q,ar=tot/100;
+$("eA").style.left="0%";$("eA").innerHTML='<span class="A">'+mA+'</span>';$("eB").style.left="100%";$("eB").innerHTML='<span class="B">'+mB+'</span>';
+$("mk").style.left=((ar-mA)/(mB-mA)*100)+"%";
+$("ar").innerHTML="A<sub>r</sub> = "+ar.toFixed(1);
+$("steps").innerHTML='<div class="step"><b>Step 1</b> Data: '+p+'% '+e[4]+'-'+mA+' and '+q+'% '+e[4]+'-'+mB+'</div><div class="step"><b>Step 2</b> Mass of 100 atoms = ('+mA+' × '+p+') + ('+mB+' × '+q+') = <b>'+(+tot.toFixed(2))+'</b></div><div class="step"><b>Step 3</b> Average = '+(+tot.toFixed(2))+' ÷ 100 = <b>'+(+ar.toFixed(3))+'</b></div><div class="step"><b>Step 4</b> Round: A<sub>r</sub> = <b>'+ar.toFixed(1)+'</b></div>'}
+$("el").onchange=()=>{$("sl").value=E[$("el").value][3];lab()};$("sl").oninput=lab;$("sl").value=E[0][3];lab();
+/* Mg */
+const mg=["<b>Step 1</b> Review the data: 78.6%, 10.1% and 11.3% (they add up to 100%).","<b>Step 2</b> Mass of 100 atoms = (24 × 78.6) + (25 × 10.1) + (26 × 11.3) = 1886.4 + 252.5 + 293.8 = <b>2432.7</b>","<b>Step 3</b> Average mass of one atom = 2432.7 ÷ 100 = <b>24.327</b>","<b>Step 4</b> Round to 3 significant figures: A<sub>r</sub> of magnesium = <b>24.3</b> ✅ (close to 24 because ²⁴Mg is the most abundant)"];
+let mi=0;$("mgBtn").onclick=()=>{if(mi<mg.length){const d=document.createElement("div");d.className="step";d.innerHTML=mg[mi++];$("mgSteps").appendChild(d)}};
+$("mgRst").onclick=()=>{mi=0;$("mgSteps").innerHTML=""};
+/* challenges */
+$("chk").onclick=()=>{const t=(id,v,tol,fb,msg)=>{const x=parseFloat($(id).value);$(fb).innerHTML=isNaN(x)?"":(Math.abs(x-v)<=tol?'<span style="color:var(--ok)">✅ Correct! '+msg+'</span>':'<span style="color:var(--bad)">❌ Try again. '+msg.split("|")[1]+'</span>')};
+t("c1",63.6,.05,"f1","(63 × 70 + 65 × 30) ÷ 100 = 63.6|Multiply each mass by its %, add, then ÷ 100.");
+t("c2",192.3,.06,"f2","Ir-193 is 62.7%, so (191 × 37.3 + 193 × 62.7) ÷ 100 = 192.3|Ir-193 = 100 − 37.3 = 62.7%.");
+t("c3",25,.5,"f3","25% Cl-37 and 75% Cl-35 (a 3 : 1 ratio).|35.5 is closer to 35 than to 37, so Cl-35 is the majority.")};
+/* quiz */
+const Q=[
+["Chlorine’s A<sub>r</sub> is 35.5. Which statement is true?",["Every chlorine atom has mass 35.5","Chlorine has isotopes of mass 35 and 37; 35.5 is an average","Chlorine atoms contain 35.5 protons"],1,"A<sub>r</sub> is a weighted average. Atoms themselves have whole-number mass numbers."],
+["A chlorine sample is 50% Cl-35 and 50% Cl-37. What would its A<sub>r</sub> be?",["35","36","37"],1,"(35 + 37) ÷ 2 = 36. The real value, 35.5, shows there is more Cl-35."],
+["Boron has isotopes ¹⁰B and ¹¹B. Its A<sub>r</sub> is 10.8. Which isotope is more abundant?",["¹⁰B","¹¹B","Equal amounts"],1,"10.8 is closer to 11, so ¹¹B is the majority (about 80%)."],
+["Why do ⁶³Cu and ⁶⁵Cu have the same chemical properties?",["Same number of neutrons","Same number of electrons (same electronic configuration)","Same mass number"],1,"Chemical reactions depend on electrons. Both isotopes have 29 electrons."],
+["Bromine’s A<sub>r</sub> is usually given as 80, with isotopes 79 and 81. What does this tell you?",["About 50 : 50 mixture","Mostly Br-79","Mostly Br-81"],0,"80 is halfway between 79 and 81, so the two isotopes are in about equal amounts."],
+["Which sample has an A<sub>r</sub> closest to 20? Neon: ²⁰Ne and ²²Ne.",["90% ²⁰Ne, 10% ²²Ne","50% ²⁰Ne, 50% ²²Ne","10% ²⁰Ne, 90% ²²Ne"],0,"The more ²⁰Ne there is, the closer the average is to 20 (answer 20.2)."]];
+let sc=0,an=0;
+Q.forEach((q,i)=>{const d=document.createElement("div");d.className="card";d.innerHTML="<b>Q"+(i+1)+".</b> "+q[0];const fb=document.createElement("div");fb.className="fb";
+q[1].forEach((o,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;an++;if(k==q[2]){sc++;b.classList.add("ok")}else{b.classList.add("no");d.children[q[2]+1].classList.add("ok")}fb.innerHTML="💡 "+q[3];$("score").textContent="Score: "+sc+" / "+an};d.appendChild(b)});d.appendChild(fb);$("quiz").appendChild(d)});
+</script></body></html>
